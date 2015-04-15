@@ -9,7 +9,7 @@ The goal of AppCivist is to build a platform for democratic assembly and collect
 * [Mobilization][6]: the process by which a group of people organize (e.g., communicate, schedule, gather, etc.) to take action or to promote a particular idea.
 * [Working Groups][6]: a space where a group of people gathers, either online or in face-to-face, to work together on a particular issue. 
 * [Reporting][7]: the process by which an individual or a group of people, communicates a specific situation or the state of a given action for the purpose of alerting or informing others.
-* [Implementing][8]:t he process by which a proposal or initiative becomes practice (i.e., operational)
+* [Implementing][8]: the process by which a proposal or initiative becomes practice (i.e., operational)
 
 [1]:https://github.com/socialappslab/appcivist-proposalmaking
 [2]:https://github.com/socialappslab/appcivist-versioning
