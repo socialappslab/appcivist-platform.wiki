@@ -2,7 +2,7 @@
 
 Part of the AppCivist project, is to build a comprehensive registry of services (web or mobile apps, web services APIs, etc.) that can be used for purposes of civic participation and social activism. This registry is aimed at enabling the composition of such services, to construct applications that can support different AppCivist workflows. To realize this vision, the following architecture is proposed for the **AppCivist Composition and Execution Platform**
 
-![AppCivist Composition/Execution Platform overall architecture](https://github.com/socialappslab/appcivist-platform/blob/master/appcivist-core/docs/diagrams/AppCivist%20Architecture.png)
+![AppCivist Composition/Execution Platform overall architecture][1]
 
 The main components of this platform are the following: 
 * **Activism Ontology:** a database of relevant concepts for activism and civic engagement (e.g., what's a proposal? how it is made?). **Activists** inform the definition of these concepts and its relations.  
@@ -14,28 +14,28 @@ The main components of this platform are the following:
 ## Composition and Execution API
 The **Composition and Execution API** of AppCivist is the first iteration of the proposed architecture. It will provide programmatic access to the platform, to support the composition of existing civic services and applications. 
  
-![AppCivist composition/execution API](https://github.com/socialappslab/appcivist-platform/blob/master/appcivist-core/docs/diagrams/AppCivist%20Composition%20Platform.png)
+![AppCivist composition/execution API][2]
 
 The figure above details the main aspects of this initial iteration, each explained in the following subsections
 
 ### First Proof-of-Concept composition
 This first iteration started with the idea of testing how feasible it is to orchestrate two or more different and existing applications, used in the context of social activism and civic engagement. The starting ideas was the following story: 
 
-> Imagine a group of activists using their hosted version of [Loomio][1] to discuss issues and draft proposals in different working groups. Eventually, they want to select a shortlist of winning proposals to mobilize the community behind them, but want a larger community (i.e., the city) to be involved in the voting process, so they would like to setup an election using [Agora][2], a voting system external to Loomio
+> Imagine a group of activists using their hosted version of [Loomio][7] to discuss issues and draft proposals in different working groups. Eventually, they want to select a shortlist of winning proposals to mobilize the community behind them, but want a larger community (i.e., the city) to be involved in the voting process, so they would like to setup an election using [Agora][8], a voting system external to Loomio
 
-![Proof of Concept Orchestration of 2 services](https://github.com/socialappslab/appcivist-platform/blob/master/appcivist-core/docs/diagrams/AppCivist%20Orchestration%20Proof-of-Concept.png) 
+![Proof of Concept Orchestration of 2 services][3] 
 
-In this proof of concept, AppCivist works as the orchestrator that, when the groups decides, gets the motions/proposal drafts from Loomio and pass them to Agora, converting them into choices of a question that is part of an Agora Election. [AssembliesTest][4] simulates this orchestration and one more, where the initial drafts are actually prepared in a third service, a collaborative text editor called [Etherpad][3]. 
+In this proof of concept, AppCivist works as the orchestrator that, when the groups decides, gets the motions/proposal drafts from Loomio and pass them to Agora, converting them into choices of a question that is part of an Agora Election. [AssembliesTest][10] simulates this orchestration and one more, where the initial drafts are actually prepared in a third service, a collaborative text editor called [Etherpad][9]. 
 
-![Proof Of Concept in the project map](https://github.com/socialappslab/appcivist-platform/blob/master/appcivist-core/docs/diagrams/AppCivist%20Project%20Map%20Proof%20Of%20Concept.png)
+![Proof Of Concept in the project map][4]
 
-As such, these simulations represent one instance of following the proposed [proposal development timeline][5]. The details of these simulations are described in Issues #18 and #20. 
+As such, these simulations represent one instance of following the proposed [proposal development timeline][11]. The details of these simulations are described in Issues #18 and #20. 
 
 ### AppCivist Models
 
 To enable the above orchestration, we need a way of representing the operation we want to execute (e.g., Loomio "create discussion", Agora "create election"), abstracting them into generic AppCivist operations ("start proposal making", "start voting process") that mimic activism capabilities we are aiming to support. In the first iteration, our internal model to represent existing service operations and AppCivist operations is defined in the following picture. 
 
-![AppCivist Internal Model (i.e., the internal representation of the ontologies)](https://github.com/socialappslab/appcivist-platform/blob/master/appcivist-core/docs/diagrams/AppCivist%20Models.png)
+![AppCivist Internal Model (i.e., the internal representation of the ontologies)][5]
 
 With this model, we can already register specific API endpoints that are part of different services (provided they have an underlying API) with a very simple authentication model by which we simply store the session tokens. Internally, we also define the mappings between service operations/resources and AppCivist operations/resources. The current iteration also supports API calls to services that require a complex data model as a body parameter. 
 
@@ -55,7 +55,7 @@ The following image contains a list of **Existing Services and Applications** we
 6. In some cases, the documentation might be available in a standard format (e.g., SWAGGER, RAML, Apiary Blueprint), which would ease the pass from documentation to formalization (we might even skip this passage if the documentation is sufficient to parse the definition) 
 7. Parse the service definition and load it into the registry. 
 
-![Services, Service Description Languages and notes about these services](https://github.com/socialappslab/appcivist-platform/blob/master/appcivist-core/docs/diagrams/AppCivist%20External%20Services%20Definitions.png)
+![Services, Service Description Languages and notes about these services][6]
 
 This process can be complex and take a lot of effort, especially when there is no documentation of the underlying APIs (and potentially even more if the system we want to incorporate into the registry is not open source). Formalizing it, although less complicated once the API is well defined, it can also be a challenge, given the wide range of formalization standards available (i.e., wsdl, wadl, rsdl, etc.). Some APIs are documented following a documentation standard (e.g., SWAGGER, RAML, Apiary Blueprint, etc.), which might facilitate things a lot, but in reality, very few applications in this domain have such a documentation. 
 
@@ -72,8 +72,14 @@ For the moment, we are using a simple YAML file for defining the services alread
 7. **Hosted Services installations:** hosting our own version of services (when possible, i.e., they are open source) has advantages for facilitating execution of services, but requires more server infrastructure from appcivist and a more complex installation process (if we will allow activist to download their own version of appcivist). 
 8. **Composition User Experience:** composition might be easy for developers, but in order for activist to compose services, we will need to design the user experience carefully so that it really makes it easier for the activist to achieve his or her goals. 
 
-[1]:https://www.loomio.org/
-[2]:https://agoravoting.org/
-[3]:http://etherpad.org/
-[4]:https://github.com/socialappslab/appcivist-platform/blob/master/appcivist-core/test/models/AssembliesTest.java
-[5]:https://github.com/socialappslab/appcivist-platform/wiki/AppCivist-Capabilities#the-appcivist-proposal-development-timeline
+[1]: https://github.com/socialappslab/appcivist-platform/blob/master/docs/diagrams/AppCivist%20Architecture.png
+[2]: https://github.com/socialappslab/appcivist-platform/blob/master/docs/diagrams/AppCivist%20Composition%20Platform.png
+[3]: https://github.com/socialappslab/appcivist-platform/blob/master/docs/diagrams/AppCivist%20Orchestration%20Proof-of-Concept.png
+[4]: https://github.com/socialappslab/appcivist-platform/blob/master/docs/diagrams/AppCivist%20Project%20Map%20Proof%20Of%20Concept.png
+[5]: https://github.com/socialappslab/appcivist-platform/blob/master/docs/diagrams/AppCivist%20Models.png
+[6]: https://github.com/socialappslab/appcivist-platform/blob/master/docs/diagrams/AppCivist%20External%20Services%20Definitions.png
+[7]:https://www.loomio.org/
+[8]:https://agoravoting.org/
+[9]:http://etherpad.org/
+[10]:https://github.com/socialappslab/appcivist-platform/blob/master/test/models/AssembliesTest.java
+[11]:https://github.com/socialappslab/appcivist-platform/wiki/AppCivist-Capabilities#the-appcivist-proposal-development-timeline
